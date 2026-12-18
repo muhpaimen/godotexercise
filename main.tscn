@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b8d4m0h28qlcy"]
 
+[ext_resource type="Texture2D" uid="uid://bdypfw70mcaxj" path="res://assets/castle.png" id="1_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dfdug3ig3y3bm" path="res://assets/box.png" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://bgnslndhbybdi" path="res://assets/soul.png" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://4r4iradwlgno" path="res://script/soul.gd" id="2_h2yge"]
@@ -23,6 +24,8 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(175, 150, 1152, 5, 1146
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8f85w"]
+
 [node name="Node2D" type="Node2D" unique_id=2076042495]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=42657385]
@@ -31,6 +34,12 @@ offset_top = -76.0
 offset_right = 1261.0
 offset_bottom = 756.0
 color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect" unique_id=261445948]
+texture_filter = 1
+position = Vector2(759, 476)
+scale = Vector2(2.9250185, 2.8803766)
+texture = ExtResource("1_dg77c")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1646483552]
 position = Vector2(576, 324)
@@ -84,7 +93,7 @@ polygon = PackedVector2Array(3.2307663, 0, -1.2307701, -3.384613, -3.5384636, -1
 
 [node name="Timer2" type="Timer" parent="Node2D/NavigationRegion2D/CharacterBody2D" unique_id=88076301]
 
-[node name="bulletpattern" type="Node2D" parent="." unique_id=461631038]
+[node name="bulletpattern" type="Node2D" parent="." unique_id=461631038 groups=["facestop"]]
 position = Vector2(922, 324)
 script = ExtResource("4_1bvp3")
 
@@ -126,6 +135,7 @@ offset_right = 733.3334
 offset_bottom = 112.66666
 theme_override_fonts/normal_font = ExtResource("8_5vw27")
 theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
 text = "(slur) (slur) (slur) (slur) (slur) (slur) (slur)"
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/NinePatchRect" unique_id=1329033560]
@@ -167,6 +177,17 @@ script = ExtResource("11_efxa6")
 position = Vector2(85, 102.99999)
 scale = Vector2(1.2267395, 43.77509)
 shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="facestopper" type="Node2D" parent="." unique_id=2106342055 groups=["facestop"]]
+position = Vector2(910, 325)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="facestopper" unique_id=355171114 groups=["facestop"]]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="facestopper/StaticBody2D" unique_id=889035]
+scale = Vector2(-1.5208026, 11.728858)
+shape = SubResource("RectangleShape2D_8f85w")
 
 [connection signal="area_entered" from="Node2D/NavigationRegion2D/CharacterBody2D/Area2D" to="Node2D/NavigationRegion2D/CharacterBody2D/Area2D" method="_on_area_entered"]
 [connection signal="area_exited" from="Node2D/NavigationRegion2D/CharacterBody2D/Area2D" to="Node2D/NavigationRegion2D/CharacterBody2D/Area2D" method="_on_area_exited"]

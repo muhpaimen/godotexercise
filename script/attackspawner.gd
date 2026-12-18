@@ -5,6 +5,7 @@ extends Node2D
 @onready var wallnemy = preload("res://scenes/wallnemy.tscn")
 @onready var windarea = preload("res://scenes/windarea.tscn")
 @onready var boostcoin = preload("res://scenes/booster.tscn")
+@onready var wobbleface = preload("res://scenes/wobble_face.tscn")
 @onready var spawnpoint = $"."
 @onready var player = $"../Node2D/NavigationRegion2D/CharacterBody2D"
 
@@ -29,6 +30,12 @@ func wallspawn(offset: Vector2 = Vector2.ZERO):
 	add_child(newWall)
 	newWall.global_position = spawnpoint.global_position + offset
 
+func facespawn(offset: Vector2):
+	var face = wobbleface.instantiate()
+	add_child(face)
+	face.global_position = spawnpoint.global_position + offset
+	return face
+
 func windstart(pos: Vector2): 
 	var winds = windarea.instantiate()
 	add_child(winds)
@@ -41,6 +48,11 @@ func boostspawn(pos: Vector2):
 	coin.global_position = spawnpoint.global_position + pos
 
 func spawner() -> void:
+	$Timer.start(0.2)
+	await  $Timer.timeout
+	var newface = facespawn(Vector2(500, 0))
+	$Timer.start(0.3)
+	await $Timer.timeout
 	boostspawn(Vector2(-500, 0))
 	spawn()
 	$Timer.start(0.4)

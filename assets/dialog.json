@@ -5,7 +5,7 @@
 		"next":	"next0"
 	},
 	"next0"	:	{
-		"text":	"HAHAHAHAHAHAHa FRIEND INSIDE ME PLUEY GASTER DECEMBER GENOCIDE REMEMBER TAKING TOO OLD FREEDOM MOTIF SHADOW CRYSTAL",
+		"text":	"HAHAHAHAHAHAHa [color=yellow]FRIEND INSI[/color][color=pink]DE ME PLUEY[/color] GASTER DECEMBER GENOCIDE REMEMBER TAKING TOO OLD FREEDOM MOTIF SHADOW CRYSTAL",
 		"face":	"insane",
 		"next":	"next1"
 	},
@@ -20,7 +20,7 @@
 		"next":	"end"
 	},
 	"end"	:	{
-		"text":	"ASRIEL DUST DEVICE THEORY 1225 666 75% ROARING 25% TITAN",
+		"text":	"I remember you're [b][color=red]G E N O C I D E[/color][/b]",
 		"face":	"insane",
 		"next":	"NULL"
 	}

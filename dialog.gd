@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var face_sad = preload("res://assets/sadface.png")
 @onready var face_smug = preload("res://assets/smugfach.png")
 
+var is_typing = false
+var textTween: Tween
 var dialData = {}
 var current_node = "Intro"
 signal startgame
@@ -25,6 +27,20 @@ func display_node():
 		var node = dialData[current_node]
 		dialText.text = node["text"]
 		
+		dialText.visible_characters = 0
+		is_typing = true
+		
+		if textTween:
+			textTween.kill()
+		
+		textTween = create_tween()
+		
+		var charCount = dialText.get_total_character_count()
+		var typeDura = charCount * 0.03
+		
+		textTween.tween_property(dialText, "visible_characters", charCount, typeDura)
+		textTween.finished.connect(func(): is_typing = false)
+		
 		if node["face"] == "smug":
 			dialFace.texture = face_smug
 		elif node["face"] == "sad":
@@ -37,7 +53,13 @@ func display_node():
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("shoot"):
-		next_text()
+		if is_typing:
+			if textTween:
+				textTween.kill()
+				dialText.visible_characters = -1
+				is_typing = false
+		else:
+			next_text()
 
 func next_text():
 	var node = dialData[current_node]
